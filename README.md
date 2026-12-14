@@ -29,3 +29,5 @@ Le journal conserve les entrées dans le stockage local du navigateur. Sur GitHu
 Depuis la racine, avec Python 3.10+ sans dépendance, lancer `python3 historique.py` pour actualiser `etude.json` depuis les archives. Examiner les exclusions et les écarts éventuels avant `python3 build.py` qui intègre les données dans la page autonome. Les sources distantes peuvent évoluer. Les tests de navigateur nécessitent Playwright Python et Chromium dans /usr/bin. Lancer `python3 -m http.server 3000 --bind 127.0.0.1` puis `python3 test_ui.py` dans un autre terminal.
 
 18+ · Jouer comporte des risques. [Joueurs Info Service](https://www.joueurs-info-service.fr/) au 09 74 75 13 13.
+
+Pour contrôler la publication, lancer `python3 test_ui.py --pages`. Le test télécharge le HTML public via HTTPS, compare les octets au fichier local et teste cette copie dans Chromium en session isolée.

@@ -6,6 +6,9 @@
 <header><div class="logo"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#103f36"/><path d="M5 26L15 13H21L11 26ZM14 26L24 13H30L20 26ZM23 26L33 13V21L29 26Z" fill="#dafa85"/></svg>Ligne de cote</div><nav><button>Turf</button><button>Ligue 1</button><button>Mon journal</button></nav><span class="pill">18+ · Simulation</span></header>
 <main><div class="intro"><span class="tag" id="tag"></span><h1 id="title"></h1><p id="desc"></p></div>
 <div class="grid"><article><div class="row"><div><small id="metric"></small><div class="big" id="net"></div></div><small id="period"></small></div><canvas id="chart" role="img" aria-label="Évolution du résultat cumulé en euros"></canvas><div class="row"><small id="start"></small><small id="end"></small></div></article><aside><h2 id="side"></h2><p id="note"></p><div id="stats" style="border:0;padding:0"></div></aside></div>
+<section id="compare" hidden><div class="row"><h2>Test du seuil de 5 %</h2><select aria-label="Filtrer la comparaison" id="scope"><option>Sport</option><option>Turf</option></select></div>
+<p>Le filtre retient les choix dont la probabilité saisie multipliée par la cote initiale dépasse 1,05. Le tableau compare les résultats réglés à mise égale.</p>
+<div class="scroll"><table><thead><tr><th>Échantillon</th><th>Réglés</th><th>Net</th><th>Rendement</th></tr></thead><tbody id="comparison"></tbody></table></div><small>Ce seuil expérimental dépend de la qualité des estimations. Les rapports du turf peuvent changer. Le filtre agit uniquement sur ce tableau.</small></section>
 <form id="entry" hidden style="display:none">
 <label>Discipline<select id="kind"><option>Sport</option><option>Turf</option></select></label>
 <label>Opérateur<select id="book"></select></label>
@@ -40,12 +43,22 @@ function render(){
  put('title',['Le favori de la R1C1','La victoire à domicile','Mon journal'][mode]);
  put('desc',['Un euro fictif sur le favori de référence de la première course de la réunion 1, chaque jour étudié.','Quel aurait été le résultat avec une cote identique sur chaque match de Ligue 1 ?','Enregistre tes hypothèses avant le départ, puis renseigne les résultats. Un euro fictif par sélection.'][mode]);
  let rows=t?data.turf:s?data.sport:journal.filter(r=>r.pay!=null).sort((a,b)=>a.done-b.done);
+ $('compare').hidden=!j;
+ if(j){
+   const subset=rows.filter(r=>r.kind===$('scope').value);
+   $('comparison').replaceChildren();
+   for(const [label,sample] of [['Tous les choix',subset],['Au-dessus de 5 %',subset.filter(r=>Math.round(r.prob*10)*Math.round(r.odds*100)>105000)]]){
+     const result=sample.reduce((sum,r)=>sum+Math.round(r.pay*100)-100,0);
+     const tr=$('comparison').insertRow();
+     for(const v of [label,sample.length,money(result/100),sample.length?fmt(result/sample.length,1)+' %':'—'])tr.insertCell().textContent=v;
+   }
+ }
  let n=rows.length,wins=0,peak=0,dd=0,total=0;
  series=[0];for(let r of rows){let p=t?r[4]/100:s?r[3]>r[4]?price:0:r.pay;if(p>0)wins++;total+=Math.round(p*100)-100;series.push(total/100);peak=Math.max(peak,total);dd=Math.max(dd,peak-total)}
- put('metric',s?'Résultat hypothétique cumulé':'Résultat net cumulé');put('net',money(total/100));put('period',n+' simulations réglées');
+ put('metric',s?'Résultat hypothétique cumulé':'Résultat net cumulé');put('net',money(total/100));put('period',n+(n===1?' simulation réglée':' simulations réglées'));
  put('start',n&&!j?date(rows[0][0]):'Départ');put('end',n&&!j?date(rows.at(-1)[0]):'Solde');
  put('side',s?'Cote hypothétique':j?'Bilan personnel':'Bilan de la période');
- if(!s||!$('range'))$('note').innerHTML=s?'<label>Valeur commune · <b id="val"></b><input type="range" min="1" max="5" step=".01" id="range"></label>':j?(journal.length-n)+' en attente':data.turf.length+' journées retenues sur 90';
+ if(!s||!$('range'))$('note').innerHTML=s?'<label>Valeur commune · <b id="val"></b><input type="range" min="1" max="5" step=".01" aria-label="Cote hypothétique" id="range"></label>':j?(journal.length-n)+' en attente':data.turf.length+' journées retenues sur 90';
  if(s){$('range').value=price;put('val',fmt(price));$('range').oninput=e=>{price=+e.target.value;render()}}
  const stats=[['Rendement net',n?fmt(total/n,1)+' %':'—'],['Succès',wins+' / '+n],['Recul maximal',money(dd/100)],[s?'Cote moyenne gagnante à l’équilibre':'Total simulé',s?fmt(n/wins,4):money(n)]];
  $('stats').innerHTML=stats.map(([a,b])=>'<div class="row"><small>'+a+'</small><b>'+b+'</b></div>').join('');
@@ -76,7 +89,7 @@ $('kind').onchange=()=>{
  $('book').replaceChildren(...(t?['pmu.fr','genybet.fr','zeturf.fr']:['winamax.fr','betclic.fr','pmu.fr']).map(v=>new Option(v,v)));
  $('oddsLabel').textContent=t?'Rapport probable':'Cote fixe';hint()
 };
-$('kind').onchange();$('entry').oninput=hint;
+$('scope').onchange=render;$('kind').onchange();$('entry').oninput=hint;
 $('entry').onsubmit=e=>{
  e.preventDefault();if(save([...journal,{kind:$('kind').value,book:$('book').value,name:$('eventName').value.trim(),prob:+$('prob').value,odds:+$('odds').value,at:Date.now()}])){
  $('eventName').value=$('prob').value=$('odds').value='';hint()}

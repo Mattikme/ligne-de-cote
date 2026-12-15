@@ -4,7 +4,7 @@ from pathlib import Path
 data=json.loads(Path('etude.json').read_text())
 assert len(data['sport'])==306 and len(data['turf'])+len(data['skipped'])==90
 assert len(set(x[0] for x in data['turf']))==len(data['turf'])
-page=Path('index.html')
+page=Path('journal.html')
 html=page.read_text()
 prefix,rest=html.split('/*DATA*/')
 _,suffix=rest.split('/*END*/')

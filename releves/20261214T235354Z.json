@@ -1,0 +1,395 @@
+{
+  "sources": {
+    "Betclic": {
+      "url": "https://www.betclic.fr/football-sfootball/ligue-1-mcdonald-s-c4",
+      "at": "2026-12-14T23:53:52+00:00",
+      "sha256": "60b54e635f6ec0f6d193457c8f795f398f25a8e5c2649184cad5b54bcb4c08e0"
+    },
+    "Unibet": {
+      "url": "https://www.unibet.fr/paris-football/france/ligue-1-mcdonalds",
+      "at": "2026-12-14T23:53:53+00:00",
+      "sha256": "36e61da6ae7df3a861de45a938dce6239dafe8571dfb300218363113f8d97238"
+    }
+  },
+  "matches": [
+    {
+      "home": "Brest",
+      "away": "Marseille",
+      "kick": "2027-01-02T16:00:00+00:00",
+      "prices": {
+        "Betclic": [
+          2.48,
+          3.28,
+          2.32
+        ],
+        "Unibet": [
+          2.5,
+          3.3,
+          2.35
+        ]
+      },
+      "ids": {
+        "Betclic": "1301423719460864",
+        "Unibet": "3406375"
+      }
+    },
+    {
+      "home": "Lorient",
+      "away": "Auxerre",
+      "kick": "2027-01-02T20:00:00+00:00",
+      "prices": {
+        "Betclic": [
+          1.64,
+          3.38,
+          4.25
+        ],
+        "Unibet": [
+          1.66,
+          3.4,
+          4.3
+        ]
+      },
+      "ids": {
+        "Betclic": "1301424016207872",
+        "Unibet": "3406378"
+      }
+    },
+    {
+      "home": "Monaco",
+      "away": "Nice",
+      "kick": "2027-01-02T20:00:00+00:00",
+      "prices": {
+        "Betclic": [
+          1.81,
+          3.43,
+          3.37
+        ],
+        "Unibet": [
+          1.84,
+          3.4,
+          3.4
+        ]
+      },
+      "ids": {
+        "Betclic": "1301424081215488",
+        "Unibet": "3406379"
+      }
+    },
+    {
+      "home": "Toulouse",
+      "away": "Angers",
+      "kick": "2027-01-02T20:00:00+00:00",
+      "prices": {
+        "Betclic": [
+          1.4,
+          4.2,
+          5.4
+        ],
+        "Unibet": [
+          1.42,
+          4.2,
+          5.4
+        ]
+      },
+      "ids": {
+        "Betclic": "1301423807537152",
+        "Unibet": "3406376"
+      }
+    },
+    {
+      "home": "Troyes",
+      "away": "Rennes",
+      "kick": "2027-01-02T20:00:00+00:00",
+      "prices": {
+        "Betclic": [
+          3.27,
+          3.48,
+          1.83
+        ],
+        "Unibet": [
+          3.5,
+          3.4,
+          1.82
+        ]
+      },
+      "ids": {
+        "Betclic": "1301423955394560",
+        "Unibet": "3406377"
+      }
+    },
+    {
+      "home": "Le Mans",
+      "away": "Lyon",
+      "kick": "2027-01-03T14:00:00+00:00",
+      "prices": {
+        "Betclic": [
+          3.63,
+          3.33,
+          1.77
+        ],
+        "Unibet": [
+          3.6,
+          3.3,
+          1.8
+        ]
+      },
+      "ids": {
+        "Betclic": "1301424393699328",
+        "Unibet": "3406380"
+      }
+    },
+    {
+      "home": "Lille",
+      "away": "Strasbourg",
+      "kick": "2027-01-03T16:15:00+00:00",
+      "prices": {
+        "Betclic": [
+          1.7,
+          3.43,
+          3.83
+        ],
+        "Unibet": [
+          1.73,
+          3.4,
+          3.8
+        ]
+      },
+      "ids": {
+        "Betclic": "1301425040670720",
+        "Unibet": "3406384"
+      }
+    },
+    {
+      "home": "Paris FC",
+      "away": "Le Havre",
+      "kick": "2027-01-03T16:15:00+00:00",
+      "prices": {
+        "Betclic": [
+          1.28,
+          4.65,
+          6.9
+        ],
+        "Unibet": [
+          1.3,
+          4.7,
+          7.0
+        ]
+      },
+      "ids": {
+        "Betclic": "1301425014456320",
+        "Unibet": "3406383"
+      }
+    },
+    {
+      "home": "Lens",
+      "away": "Paris SG",
+      "kick": "2027-01-03T19:45:00+00:00",
+      "prices": {
+        "Betclic": [
+          4.1,
+          4.1,
+          1.53
+        ],
+        "Unibet": [
+          4.1,
+          4.1,
+          1.56
+        ]
+      },
+      "ids": {
+        "Betclic": "1301424678907904",
+        "Unibet": "3406381"
+      }
+    },
+    {
+      "home": "Marseille",
+      "away": "Lille",
+      "kick": "2027-01-15T19:45:00+00:00",
+      "prices": {
+        "Betclic": [
+          2.1,
+          3.22,
+          2.68
+        ],
+        "Unibet": [
+          2.1,
+          3.2,
+          2.7
+        ]
+      },
+      "ids": {
+        "Betclic": "1306795932909568",
+        "Unibet": "3406695"
+      }
+    },
+    {
+      "home": "Angers",
+      "away": "Paris SG",
+      "kick": "2027-01-16T16:15:00+00:00",
+      "prices": {
+        "Betclic": [
+          10.75,
+          6.25,
+          1.1
+        ],
+        "Unibet": [
+          11.0,
+          6.3,
+          1.1
+        ]
+      },
+      "ids": {
+        "Betclic": "1306795851124736",
+        "Unibet": "3406696"
+      }
+    },
+    {
+      "home": "Auxerre",
+      "away": "Troyes",
+      "kick": "2027-01-16T19:45:00+00:00",
+      "prices": {
+        "Betclic": [
+          2.32,
+          3.15,
+          2.43
+        ],
+        "Unibet": [
+          2.3,
+          3.1,
+          2.45
+        ]
+      },
+      "ids": {
+        "Betclic": "1306795409670144",
+        "Unibet": "3406685"
+      }
+    },
+    {
+      "home": "Nice",
+      "away": "Le Havre",
+      "kick": "2027-01-16T19:45:00+00:00",
+      "prices": {
+        "Betclic": [
+          1.5,
+          3.65,
+          4.55
+        ],
+        "Unibet": [
+          1.5,
+          3.7,
+          4.5
+        ]
+      },
+      "ids": {
+        "Betclic": "1306795705389058",
+        "Unibet": "3406698"
+      }
+    },
+    {
+      "home": "Rennes",
+      "away": "Lens",
+      "kick": "2027-01-16T19:45:00+00:00",
+      "prices": {
+        "Betclic": [
+          2.02,
+          3.45,
+          2.67
+        ],
+        "Unibet": [
+          2.0,
+          3.5,
+          2.65
+        ]
+      },
+      "ids": {
+        "Betclic": "1306795555442688",
+        "Unibet": "3406694"
+      }
+    },
+    {
+      "home": "Strasbourg",
+      "away": "Le Mans",
+      "kick": "2027-01-16T19:45:00+00:00",
+      "prices": {
+        "Betclic": [
+          1.69,
+          3.4,
+          3.65
+        ],
+        "Unibet": [
+          1.69,
+          3.4,
+          3.7
+        ]
+      },
+      "ids": {
+        "Betclic": "1306796065030144",
+        "Unibet": "3406692"
+      }
+    },
+    {
+      "home": "Paris FC",
+      "away": "Toulouse",
+      "kick": "2027-01-17T14:00:00+00:00",
+      "prices": {
+        "Betclic": [
+          1.65,
+          3.5,
+          3.73
+        ],
+        "Unibet": [
+          1.65,
+          3.5,
+          3.7
+        ]
+      },
+      "ids": {
+        "Betclic": "1306796018913280",
+        "Unibet": "3406693"
+      }
+    },
+    {
+      "home": "Monaco",
+      "away": "Brest",
+      "kick": "2027-01-17T16:15:00+00:00",
+      "prices": {
+        "Betclic": [
+          1.5,
+          3.65,
+          4.55
+        ],
+        "Unibet": [
+          1.5,
+          3.7,
+          4.5
+        ]
+      },
+      "ids": {
+        "Betclic": "1306796192960512",
+        "Unibet": "3406710"
+      }
+    },
+    {
+      "home": "Lyon",
+      "away": "Lorient",
+      "kick": "2027-01-17T19:45:00+00:00",
+      "prices": {
+        "Betclic": [
+          1.47,
+          3.55,
+          4.95
+        ],
+        "Unibet": [
+          1.47,
+          3.6,
+          5.0
+        ]
+      },
+      "ids": {
+        "Betclic": "1306795789258752",
+        "Unibet": "3406708"
+      }
+    }
+  ],
+  "unmatched": 0
+}

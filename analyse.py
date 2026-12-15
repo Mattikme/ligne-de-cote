@@ -152,6 +152,8 @@ def build():
     print(data['total'],data['brier'])
     for period in data['studies']:print([(v['n'],v['net'],[round(x,1) for x in v['ci']]) for v in period if v])
     print('signaux',sum(r['signal'] is not None for r in data['matches']))
+    from modeles import compare
+    data["models"]=compare(history,data["matches"],cutoff,predict)
     payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     if Path('dashboard.html').exists():
         Path('index.html').write_text(Path('dashboard.html').read_text().replace('/*PAYLOAD*/',payload))

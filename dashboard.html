@@ -21,7 +21,7 @@ function football(){
  const count=M.filter(r=>r.signal!=null).length;
  $('app').innerHTML=intro('Ligue 1 &nbsp; / &nbsp; Marché 1N2','Comparateur de cotes','Relevé du '+fmt(stamp,true)+' · Heure de Paris · Cotes archivées, hors direct')+
  cards([['Matchs comparés',M.length,M.length*6+' cotes · 2 opérateurs'],...books.map(b=>['Marge moyenne · '+b,pct(100*avg(M.map(r=>margin(r.prices[b])))),'Somme des probabilités − 1']),['Sélections à tester',count+' / '+M.length,'Rentabilité à vérifier']])+
- '<div class="grid"><section><div class="flex"><h2>Meilleures cotes observées</h2><small>1 domicile · N nul · 2 extérieur</small></div><div class="filters"><input type="search" id="search" placeholder="Rechercher un club" aria-label="Rechercher un club"><button id="all" class="active">Tous</button><button id="signals">À tester</button></div><div id="fixtures"></div><p class="sub">Sélectionne une rencontre pour comparer les deux grilles de cotes. Les marchés peuvent avoir changé depuis le relevé.</p></section><aside id="detail"></aside></div>';
+ '<div class="grid"><section><div class="flex"><h2>Meilleures cotes observées</h2><small>1 domicile · N nul · 2 extérieur</small></div><div class="filters"><input type="search" id="search" placeholder="Rechercher un club" aria-label="Rechercher un club"><button id="all" class="active">Tous</button><button id="signals">À tester</button></div><div id="fixtures"></div><p class="sub">Sélectionne une rencontre pour comparer les deux grilles de cotes. Les marchés peuvent avoir changé depuis le relevé. <a href="#modele">Comparer cinq modèles</a>.</p></section><aside id="detail"></aside></div>';
  let only=false;
  function show(i){
  const r=M[i],best=topPrice(r),market=codes.map((_,j)=>avg(books.map(b=>1/r.prices[b][j]/(1+margin(r.prices[b])))));
@@ -53,6 +53,10 @@ function turf(){
  if(s){let lo=Math.min(...s.curve),hi=Math.max(...s.curve),y=v=>145-130*(v-lo)/(hi-lo||1);
  $('chart').innerHTML='<path d="M0 '+y(0)+'H360" stroke="#90a5ba" stroke-dasharray="4 4"/><polyline fill="none" stroke="#76e7c7" stroke-width="2.4" points="'+s.curve.map((v,j)=>j*358/s.n+','+y(v)).join(' ')+'"/>'}
  const rows=D.hold.filter(r=>r.picks[k]!=null).map(r=>{let num=r.picks[k],v=r.refs.find(a=>a[1]===num);return [r.date,'R1C'+r.course,num,v[2],v[0],(r[k>=10&&k<=12?'placed':'paid'][num]||0)/100,v[3],r.start]});
+ if(rows.length){
+ const adjusted=rows.reduce((total,r)=>total+r[5]-1,0)-Math.max(...rows.map(r=>r[5]-1));
+ $('detail').insertAdjacentHTML('beforeend','<hr><small>Résultat sans le meilleur retour</small><h2>'+eur(adjusted)+'</h2><small>Ce test retire une seule observation et sa mise pour mesurer la dépendance au meilleur résultat.</small>')
+ }
  $('races').innerHTML='<h2>'+rules[k]+' · détail du test</h2>'+table(['Date','Course','N°','Cheval','Réf. gagnant','Retour','Net'],rows.slice().reverse().map(([d,c,n,h,o,p])=>row([fmt(d),c,n,esc(h),F(o),eur(p),eur(p-1)])).join(''));
  $('export').onclick=()=>download('pmu-'+k,[['Date','Course','N°','Cheval','Référence gagnant','Retour','Référence UTC','Départ UTC','Règle'],...rows.map(r=>[...r.slice(0,6),new Date(r[6]).toISOString(),new Date(r[7]).toISOString(),rules[k]])])
  }
@@ -77,8 +81,17 @@ function track(){
  '<section><h2>Arbitrage mathématique</h2><p>Si la somme des inverses des meilleures cotes est inférieure à 1, les prix couvrent théoriquement les trois issues. Il faut des cotes simultanées, des règles identiques et aucune limitation. Le relevé ne garantit aucune de ces conditions.</p>'+table(['Match','1','N','2','Somme','Rendement couvert'],M.slice().sort((a,b)=>margin(topPrice(a))-margin(topPrice(b))).map(r=>{const a=topPrice(r),s=1+margin(a);return row([label(r),...a.map(v=>F(v)),pct(100*s),pct(100*(1/s-1))])}).join(''))+'</section>';
  $('export').onclick=()=>download('suivi',[['Relevé','Match','Issue','Cote','Net'],...L.map(x=>[x.at,label(x.game),codes[x.game.signal],x.price,x.net])])
 }
+function comparison(){
+ const {n,summary,decisions}=D.models;
+ const overlap=decisions.filter(a=>a[1]!=null&&a[1]===a[2]).length;
+ return '<section id="comparison"><h2>Cinq modèles sur '+n+' matchs</h2><p>Un score de Brier ou une perte logarithmique plus faible indique de meilleures probabilités. La perte logarithmique pénalise particulièrement les erreurs très confiantes. La réussite compte les matchs où le résultat le plus probable s’est produit.</p>'+
+ table(['Modèle','Brier','Perte log.','Réussite','Tests au dernier relevé'],summary.map(([name,b,l,a],i)=>row([name,F(b,4),F(l,4),pct(a*100),decisions.filter(v=>v[i]!=null).length])).join(''))+
+ '<p class="warn">Accord entre Poisson et Elo sur '+overlap+' des '+decisions.filter(v=>v[1]!=null).length+' sélections Poisson. Un écart dépendant du modèle peut venir d’une erreur de prévision. Le suivi initial reste inchangé.</p>'+
+ '<details><summary>Comparer les décisions match par match</summary><p>1 indique le domicile, N le nul et 2 l’extérieur. Un tiret signifie que le filtre a écarté le match.</p>'+table(['Match',...summary.map(v=>v[0])],M.map((r,i)=>row([label(r),...decisions[i].map(v=>codes[v]||'—')])).join(''))+'</details>'+
+ '<p>Les notes Elo partent à zéro et évoluent après chaque journée civile, avec 55 points pour le domicile et un coefficient de mise à jour de 20. Si R = 10 puissance (écart ajusté / 400), les poids des issues sont R, 0,68 × √R et 1, puis normalisés. La forme récente combine les dix derniers résultats de chaque club avec dix observations à la fréquence du championnat. Le mélange donne un poids égal à Poisson et Elo. Les cinq modèles suivent la même règle de valeur et utilisent uniquement des journées passées.</p><small>Comparaison exploratoire sur une période commune. Les faibles écarts de score ne démontrent ni supériorité durable ni profit.</small></section>'
+}
 function method(){
- $('app').innerHTML=intro('Audit &nbsp; / &nbsp; Données et recherche','Ce que les tests mesurent','Historique, hypothèses et limites · Aucune prise de pari',false)+
+ $('app').innerHTML=intro('Audit &nbsp; / &nbsp; Données et recherche','Ce que les tests mesurent','Historique, hypothèses et limites · Aucune prise de pari',false)+comparison()+
  '<section><h2>Football · '+D.total+' scores de Ligue 1</h2><p>Le modèle estime les buts attendus de chaque équipe à partir de ses performances à domicile ou à l’extérieur. Deux lois de Poisson indépendantes donnent les probabilités 1, N et 2. La pondération des résultats est divisée par deux tous les 210 jours. Huit matchs fictifs à la moyenne du championnat limitent les effets des petits échantillons.</p>'+
  table(['Saison','Testés','Brier du modèle','Brier des fréquences'],D.brier.map(([y,n,p,q])=>row([y+'–'+(y+1),n,F(p,4),F(q,4)])).join(''))+
  '<p>Seuls les matchs des jours précédents servent à prévoir chaque rencontre. Le score de Brier additionne les erreurs quadratiques des trois issues, puis en prend la moyenne par match. Plus il est bas, mieux le modèle prévoit. La référence utilise les fréquences pondérées du championnat. Elle ne représente pas les probabilités des bookmakers.</p>'+

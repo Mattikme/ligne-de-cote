@@ -30,3 +30,7 @@ Le site détaille les équations et sources. Les matchs du jour de prévision so
 - [Snowberg et Wolfers, 2010](https://doi.org/10.1086/655844) — Biais favori–outsider.
 
 [Opérateurs agréés par l’ANJ](https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees) · 18+ · [Joueurs Info Service](https://www.joueurs-info-service.fr/) au 09 74 75 13 13.
+
+## Sensibilité au choix du modèle
+
+Le module `modeles.py` compare cinq prévisions sur 738 matchs, à information strictement antérieure à la journée étudiée. Sur le premier relevé, Elo–Davidson (Brier 0,5871) ne confirme aucune des trois sélections de Poisson (0,5960). Le mélange à poids égaux en conserve une. Les résultats du registre initial restent inchangés. Consulter l’onglet Méthode pour les hypothèses. En turf, retirer le meilleur résultat de la seule règle positive fait passer le solde de +1,20 € à −4,50 €.

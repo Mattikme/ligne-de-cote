@@ -39,6 +39,10 @@ with sync_playwright() as pw:
                 p.fill('#search','XXXX')
                 assert p.locator('[data-id]').count()==0
                 p.fill('#search','')
+            if tag=='modele':
+                assert p.locator('#comparison tbody').first.locator('tr').count()==5
+                p.locator('#comparison summary').click()
+                assert p.locator('#comparison details tbody tr').count()==len(D['matches'])
             if tag=='pause':
                 p.fill('#price','2')
                 assert 'Rendement' in p.inner_text('#sim')
